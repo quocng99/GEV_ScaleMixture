@@ -79,8 +79,8 @@ if __name__ == "__main__":
     # Numbers - Ns, Nt --------------------------------------------------------
     
     np.random.seed(data_seed)
-    Nt = 24 # number of time replicates
-    Ns = 300 # number of sites/stations
+    Nt = 4 # number of time replicates
+    Ns = 100 # number of sites/stations
     Time = np.linspace(-Nt/2, Nt/2-1, Nt)/np.std(np.linspace(-Nt/2, Nt/2-1, Nt), ddof=1)
 
     # missing indicator matrix ------------------------------------------------
