@@ -111,7 +111,7 @@ if __name__ == "__main__":
     # ---------------------------------------------------------------------------------------------------------------
     # data
     
-    r('''load('JJA_precip_maxima_nonimputed.RData')''')
+    r('''load('stage0_data/D100_T4/simulated_data.RData')''')
     GEV_estimates      = np.array(r('GEV_estimates')).T
     mu0_estimates      = GEV_estimates[:,0]
     mu1_estimates      = GEV_estimates[:,1]
@@ -119,7 +119,7 @@ if __name__ == "__main__":
     ksi_estimates      = GEV_estimates[:,3]
     JJA_maxima         = np.array(r('JJA_maxima_nonimputed'))
     stations           = np.array(r('stations')).T
-    elevations         = np.array(r('elev')).T/200
+    elevations         = np.array(r('elev')).T
 
     # # truncate if only running a random subset
     # Nt                 = 24
@@ -147,13 +147,10 @@ if __name__ == "__main__":
     
     Nt = JJA_maxima.shape[1] # number of time replicates
     Ns = JJA_maxima.shape[0] # number of sites/stations
-    start_year = 1949
-    end_year   = 2023
-    all_years  = np.linspace(start_year, end_year, Nt)
-    # Note, to use the mu1 estimates from Likun, the `Time` must be standardized the same way
-    Time       = (all_years - np.mean(all_years))/np.std(all_years, ddof=1) # delta degress of freedom, to match the n-1 in R
-    Time       = Time[0:Nt] # if there is any truncation specified above
-    assert len(all_years) == Nt
+   # Match the time predictor used in simulate_data.py
+    time_raw = np.linspace(-Nt/2, Nt/2-1, Nt)
+    Time = time_raw / np.std(time_raw, ddof=1)
+    assert len(Time) == Nt
 
     # ----------------------------------------------------------------------------------------------------------------
     # Sites
