@@ -223,13 +223,13 @@ if __name__ == "__main__":
     radius            = 4                    # radius of Wendland Basis for R
     radius_from_knots = np.repeat(radius, k) # influence radius from a knot
     
-    bandwidth         = radius               # range for the gaussian basis for phi
-    # eff_range       = 4                    # range for the gaussian basis s.t. effective range is `radius`: exp(-3) = 0.05
-    # bandwidth       = eff_range**2/6       
+    #bandwidth         = radius               # range for the gaussian basis for phi
+    eff_range       = radius                    # range for the gaussian basis s.t. effective range is `radius`: exp(-3) = 0.05
+    bandwidth       = eff_range**2/6       
 
-    bandwidth_rho     = 4                    # range for the gaussian basis for rho
-    # eff_range_rho   = 4                    # range for the gaussian basis for rho s.t. effective range is `radius`
-    # bandwidth_rho   = eff_range_rho**2/6
+    #bandwidth_rho     = 4                    # range for the gaussian basis for rho
+    eff_range_rho   = radius                    # range for the gaussian basis for rho s.t. effective range is `radius`
+    bandwidth_rho   = eff_range_rho**2/6
 
     # Generate the weight matrices
     # Weight matrix generated using Gaussian Smoothing Kernel
